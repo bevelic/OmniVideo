@@ -1,0 +1,80 @@
+{
+  "fill-specializations": [
+    {
+      "value": {
+        "automatic-gradient": "extended-srgb:0.92300,0.96500,1.00000,1.00000"
+      }
+    },
+    {
+      "appearance": "dark",
+      "value": {
+        "automatic-gradient": "extended-srgb:0.03400,0.08900,0.19000,1.00000"
+      }
+    }
+  ],
+  "groups": [
+    {
+      "name": "Crest",
+      "layers": [
+        {
+          "image-name": "Crest.svg",
+          "name": "Crest",
+          "glass": true
+        }
+      ],
+      "lighting": "individual",
+      "shadow": {
+        "kind": "neutral",
+        "opacity": 0.16
+      },
+      "specular": true,
+      "translucency": {
+        "enabled": true,
+        "value": 0.08
+      }
+    },
+    {
+      "name": "Fold",
+      "layers": [
+        {
+          "image-name": "Fold.svg",
+          "name": "Fold",
+          "glass": true
+        }
+      ],
+      "lighting": "individual",
+      "shadow": {
+        "kind": "neutral",
+        "opacity": 0.16
+      },
+      "specular": true,
+      "translucency": {
+        "enabled": true,
+        "value": 0.08
+      }
+    },
+    {
+      "name": "Base",
+      "layers": [
+        {
+          "image-name": "Base.svg",
+          "name": "Base",
+          "glass": true
+        }
+      ],
+      "lighting": "individual",
+      "shadow": {
+        "kind": "neutral",
+        "opacity": 0.22
+      },
+      "specular": true,
+      "translucency": {
+        "enabled": true,
+        "value": 0.04
+      }
+    }
+  ],
+  "supported-platforms": {
+    "squares": "shared"
+  }
+}

@@ -1,0 +1,21 @@
+Core/target/
+.DS_Store
+xcuserdata/
+.build/
+DerivedData/
+*.xcuserstate
+
+# 本机认证与任务记录
+.env
+.env.*
+*.sqlite*
+cookiecloud.json
+network.json
+auth.txt
+cookies.txt
+site-*.txt
+proxy-*.txt
+*.mobileprovision
+*.p12
+*.ipa
+*.xcresult/

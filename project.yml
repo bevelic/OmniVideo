@@ -1,0 +1,131 @@
+name: OmniVideo
+options:
+  deploymentTarget:
+    iOS: "26.0"
+    macOS: "26.0"
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "0.1.0"
+    CURRENT_PROJECT_VERSION: "7"
+    GENERATE_INFOPLIST_FILE: YES
+    PRODUCT_NAME: OmniVideo
+    PRODUCT_BUNDLE_IDENTIFIER: com.bevelic.omnivideo
+    ARCHS: arm64
+    CODE_SIGN_STYLE: Automatic
+  configs:
+    Release:
+      DEPLOYMENT_POSTPROCESSING: YES
+      STRIP_INSTALLED_PRODUCT: YES
+      STRIP_STYLE: debugging
+targetTemplates:
+  Product:
+    type: application
+    productName: OmniVideo
+    sources:
+      - Apps
+      - path: Design/OmniVideo.icon
+        buildPhase: resources
+        type: file
+    settings:
+      base:
+        ASSETCATALOG_COMPILER_APPICON_NAME: OmniVideo
+        SWIFT_OBJC_BRIDGING_HEADER: Core/Bridge.h
+        "LIBRARY_SEARCH_PATHS[sdk=iphoneos*]": $(SRCROOT)/Core/target/aarch64-apple-ios/release
+        "LIBRARY_SEARCH_PATHS[sdk=iphonesimulator*]": $(SRCROOT)/Core/target/aarch64-apple-ios-sim/release
+        "LIBRARY_SEARCH_PATHS[sdk=macosx*]": $(SRCROOT)/Core/target/aarch64-apple-darwin/release
+        OTHER_LDFLAGS: "-lovcore"
+        INFOPLIST_KEY_NSSpeechRecognitionUsageDescription: "使用本机语音识别为选定影片生成字幕。"
+        INFOPLIST_KEY_NSLocalNetworkUsageDescription: "访问你添加的局域网媒体源。"
+
+targets:
+  OmniVideo-macOS:
+    scheme:
+      testTargets: [Tests-macOS]
+    templates: [Product]
+    platform: macOS
+    settings:
+      base:
+        ENABLE_HARDENED_RUNTIME: YES
+        INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.video
+  OmniVideo-iOS:
+    scheme:
+      testTargets: [Tests-iOS, UI-iOS]
+    templates: [Product]
+    platform: iOS
+    info:
+      path: Config/iOS.plist
+      properties:
+        CFBundleShortVersionString: "$(MARKETING_VERSION)"
+        CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
+        UIBackgroundModes: [fetch]
+        BGTaskSchedulerPermittedIdentifiers: [com.bevelic.omnivideo.refresh]
+        UILaunchScreen: {}
+        UIFileSharingEnabled: true
+        LSSupportsOpeningDocumentsInPlace: true
+    settings:
+      base:
+        TARGETED_DEVICE_FAMILY: "1"
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
+        INFOPLIST_KEY_UIFileSharingEnabled: YES
+        INFOPLIST_KEY_LSSupportsOpeningDocumentsInPlace: YES
+    dependencies:
+      - target: Share
+    entitlements:
+      path: Config/App.entitlements
+      properties:
+        com.apple.security.application-groups: [group.com.bevelic.omnivideo]
+  Share:
+    type: app-extension
+    platform: iOS
+    sources: [Share]
+    settings:
+      base:
+        TARGETED_DEVICE_FAMILY: "1"
+        PRODUCT_NAME: OmniVideoShare
+        PRODUCT_BUNDLE_IDENTIFIER: com.bevelic.omnivideo.share
+    entitlements:
+      path: Config/Share.entitlements
+      properties:
+        com.apple.security.application-groups: [group.com.bevelic.omnivideo]
+    info:
+      path: Config/Share.plist
+      properties:
+        CFBundleDisplayName: OmniVideo
+        CFBundleShortVersionString: "$(MARKETING_VERSION)"
+        CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.share-services
+          NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).ShareController
+          NSExtensionAttributes:
+            NSExtensionActivationRule:
+              NSExtensionActivationSupportsWebURLWithMaxCount: 1
+  Tests-macOS:
+    type: bundle.unit-test
+    platform: macOS
+    sources: [Tests]
+    dependencies:
+      - target: OmniVideo-macOS
+    settings:
+      PRODUCT_NAME: OmniVideoTests
+      PRODUCT_BUNDLE_IDENTIFIER: com.bevelic.omnivideo.tests
+  Tests-iOS:
+    type: bundle.unit-test
+    platform: iOS
+    sources: [Tests]
+    dependencies:
+      - target: OmniVideo-iOS
+    settings:
+      PRODUCT_NAME: OmniVideoTests
+      PRODUCT_BUNDLE_IDENTIFIER: com.bevelic.omnivideo.tests
+  UI-iOS:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [UITests]
+    dependencies:
+      - target: OmniVideo-iOS
+    settings:
+      PRODUCT_NAME: OmniVideoUITests
+      PRODUCT_BUNDLE_IDENTIFIER: com.bevelic.omnivideo.uitests
+      TEST_TARGET_NAME: OmniVideo-iOS

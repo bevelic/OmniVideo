@@ -1,0 +1,1071 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		026E71DED76948266DE497C2 /* Start.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9599645634939F67E7BFA196 /* Start.swift */; };
+		0383EC06E4A78790A20B1566 /* OmniVideo.icon in Resources */ = {isa = PBXBuildFile; fileRef = 19AED09012C48CFF587298C1 /* OmniVideo.icon */; };
+		041A2BCAC1E5826D3F999522 /* Workflow.swift in Sources */ = {isa = PBXBuildFile; fileRef = B79331A38BB1C3C7F6A34C99 /* Workflow.swift */; };
+		09CC7DFFAC044FDF55FA15BA /* Collections.swift in Sources */ = {isa = PBXBuildFile; fileRef = F39D822348241F93EA1A4E09 /* Collections.swift */; };
+		0A79C8B04A9FD34C3FEE1DC7 /* UserFlow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2564A6FE63D9EF0B564FD1C2 /* UserFlow.swift */; };
+		0AF6EA7B6C4EB6A8A50869FD /* LocalConfig.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5F30F6525D59C3801D0AD401 /* LocalConfig.swift */; };
+		0BF3BCA95CA09AE3FDE9089A /* Sources.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1772793A5CF07B50F886FD90 /* Sources.swift */; };
+		0E110413DD850C0F4D13DA17 /* Intelligence.swift in Sources */ = {isa = PBXBuildFile; fileRef = A8EC3EEF6CA3748BDA9C837E /* Intelligence.swift */; };
+		175F655463E864648BEDAD1F /* Studio.swift in Sources */ = {isa = PBXBuildFile; fileRef = D436D52E7AB17CCFA86B7365 /* Studio.swift */; };
+		1B2A976912B9D8492EE0CAF7 /* Access.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9930131B1BA1E23B830359EC /* Access.swift */; };
+		1BC41F03ACB9D134C778B7F9 /* Engine.swift in Sources */ = {isa = PBXBuildFile; fileRef = C925A4B9686884AC3A5E0CBA /* Engine.swift */; };
+		253207FDF796820AB25C8E6A /* Subscriptions.swift in Sources */ = {isa = PBXBuildFile; fileRef = C7E6AF7FDC6547A129345046 /* Subscriptions.swift */; };
+		27155418B8DFAD653989B300 /* Forms.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C0B87BEBE84F33F3D0108B7 /* Forms.swift */; };
+		2B231EA31966DEC06D9E712F /* DownloadReview.swift in Sources */ = {isa = PBXBuildFile; fileRef = 03C66F6A39D534F8FA47466A /* DownloadReview.swift */; };
+		2C03EC6BDC6502BC3D0D933C /* Refresh.swift in Sources */ = {isa = PBXBuildFile; fileRef = 287F59A3A39B4B41BAD93B8F /* Refresh.swift */; };
+		2E301B5CFDA161048497DABB /* Navigation.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE3599E9B5B2FA3FB1E88A77 /* Navigation.swift */; };
+		310FDAD1401AD9E7AA474D42 /* FeedRulesTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A781ACDF58EBD954E4A8A120 /* FeedRulesTests.swift */; };
+		3183B06434DB2150A0FC5162 /* Sources.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1772793A5CF07B50F886FD90 /* Sources.swift */; };
+		37E2D49FEC3E3E20D500508A /* Transfer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 70B4223D3AA4A9102B3E5C33 /* Transfer.swift */; };
+		38FF0CE572512DB534010C86 /* Transfer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 70B4223D3AA4A9102B3E5C33 /* Transfer.swift */; };
+		3C3F6B53B7A7A237DB00CC57 /* Presets.swift in Sources */ = {isa = PBXBuildFile; fileRef = 899CDD9004AF055BCBE89B32 /* Presets.swift */; };
+		3D3D983FD90F7946C59FA040 /* CookieCloud.swift in Sources */ = {isa = PBXBuildFile; fileRef = 715848A748401A464C02CA00 /* CookieCloud.swift */; };
+		3D422D9F7DC8E09C533CF99D /* Presets.swift in Sources */ = {isa = PBXBuildFile; fileRef = 899CDD9004AF055BCBE89B32 /* Presets.swift */; };
+		3E7C7B5675D9D63596DC03C5 /* Access.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9930131B1BA1E23B830359EC /* Access.swift */; };
+		42EDC685A7546D13E47F55B9 /* Collections.swift in Sources */ = {isa = PBXBuildFile; fileRef = F39D822348241F93EA1A4E09 /* Collections.swift */; };
+		4317C6C3FC217F74FDBE88C3 /* OmniVideo.icon in Resources */ = {isa = PBXBuildFile; fileRef = 19AED09012C48CFF587298C1 /* OmniVideo.icon */; };
+		45F5CE385574AD4286AFFBAB /* OriginalMedia.swift in Sources */ = {isa = PBXBuildFile; fileRef = 884A5BF752780E9123B5FB79 /* OriginalMedia.swift */; };
+		4ECC6B3A9F036C6C395B70D4 /* Refresh.swift in Sources */ = {isa = PBXBuildFile; fileRef = 287F59A3A39B4B41BAD93B8F /* Refresh.swift */; };
+		5050EA1C1D233E6EB6C782D2 /* MediaTools.swift in Sources */ = {isa = PBXBuildFile; fileRef = 10EACF7117EA25BB050F7024 /* MediaTools.swift */; };
+		505A58171A311DD46117AE30 /* Timeline.swift in Sources */ = {isa = PBXBuildFile; fileRef = 297D5DCA57ECC812F04A74D0 /* Timeline.swift */; };
+		525A67FE6E3DA4E2B4E49AAB /* Engine.swift in Sources */ = {isa = PBXBuildFile; fileRef = C925A4B9686884AC3A5E0CBA /* Engine.swift */; };
+		545285C83A1A0619DA95C3C4 /* ChannelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30AF69FD78D95DDBCFDE7C36 /* ChannelTests.swift */; };
+		5588AFE840855EAC9383669C /* WebMedia.swift in Sources */ = {isa = PBXBuildFile; fileRef = C278DA6FC2B9F0DB87D90A5E /* WebMedia.swift */; };
+		572C43F7E43FC63D02855FC5 /* Library.swift in Sources */ = {isa = PBXBuildFile; fileRef = 99828E76D4B22EF16828846B /* Library.swift */; };
+		5C53B772969BE3FF9E719F7C /* PlatformTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 77170A975317C48D8BEE8F7C /* PlatformTests.swift */; };
+		5F2A7665F59A216E6E4C7B9B /* Workflow.swift in Sources */ = {isa = PBXBuildFile; fileRef = B79331A38BB1C3C7F6A34C99 /* Workflow.swift */; };
+		60594F57A57357F2DE5F11EC /* ChannelPages.swift in Sources */ = {isa = PBXBuildFile; fileRef = 59D59BA2896E572EB25956F4 /* ChannelPages.swift */; };
+		63559A04278F6C34DC5176B8 /* Store.swift in Sources */ = {isa = PBXBuildFile; fileRef = 72A803EBDBCA6B2ADB8631DD /* Store.swift */; };
+		639369B5ADFB900968BC7F96 /* NetworkSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4A0172BCB46FFF7E1C5FC72A /* NetworkSettings.swift */; };
+		64AA10E0350EE2F8038ADA8F /* PublicChannel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 360D8F42360AFBDBBAB227CD /* PublicChannel.swift */; };
+		662CA3BD92C8175F9B0FF2E3 /* Main.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1EC51C4D73CE277AAE3E9FC4 /* Main.swift */; };
+		6A693BBF4F99EA27CBEA683A /* Conversion.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2330420E149232AB8DA2E27C /* Conversion.swift */; };
+		6E0E0B6ACFA7A81C44D7D72E /* PlatformTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 77170A975317C48D8BEE8F7C /* PlatformTests.swift */; };
+		6F27CF81D440687B5E08BC27 /* Conversion.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2330420E149232AB8DA2E27C /* Conversion.swift */; };
+		77696D40ED1608F2C50BF399 /* Library.swift in Sources */ = {isa = PBXBuildFile; fileRef = 99828E76D4B22EF16828846B /* Library.swift */; };
+		785F3C23A096CA5B2A6578FA /* PublicChannel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 360D8F42360AFBDBBAB227CD /* PublicChannel.swift */; };
+		7C40815356D56B19D82054BF /* Forms.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C0B87BEBE84F33F3D0108B7 /* Forms.swift */; };
+		7DBDCCBABB7FA1865B101B90 /* CloudSync.swift in Sources */ = {isa = PBXBuildFile; fileRef = F5C43B68680DBD0EA85C401B /* CloudSync.swift */; };
+		7DEE3384F7E4572759F64DE8 /* Subscriptions.swift in Sources */ = {isa = PBXBuildFile; fileRef = C7E6AF7FDC6547A129345046 /* Subscriptions.swift */; };
+		817EB8314852D118E3D734DA /* SubscriptionsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BE0FC379B9B6937D3B1220CC /* SubscriptionsView.swift */; };
+		82E1088E5C9946BA41C4395B /* HotKey.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7CDD49ACE3A4578F5258D964 /* HotKey.swift */; };
+		84724260A72FF47FC5CCBDAC /* FeedRulesTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A781ACDF58EBD954E4A8A120 /* FeedRulesTests.swift */; };
+		85C5A2255F6B8E4B8BDA2375 /* CloudSync.swift in Sources */ = {isa = PBXBuildFile; fileRef = F5C43B68680DBD0EA85C401B /* CloudSync.swift */; };
+		8F196DE983F0646FB1AA44CE /* SiteViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5D484BF6EB3694B36CED0B05 /* SiteViews.swift */; };
+		8FE7426FED4C94AB25679D26 /* SiteViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5D484BF6EB3694B36CED0B05 /* SiteViews.swift */; };
+		90DCE464A2F4104BF6942D4E /* AuthenticationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E3D461CE317750C0937BBA30 /* AuthenticationTests.swift */; };
+		934A21974075689E4522CB04 /* Navigation.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE3599E9B5B2FA3FB1E88A77 /* Navigation.swift */; };
+		97BA330B7539E9A135BC6D4A /* CookieImport.swift in Sources */ = {isa = PBXBuildFile; fileRef = 126F3EB6B2B1198876E2606C /* CookieImport.swift */; };
+		97DD020286B9AA151B5B14DB /* WebMedia.swift in Sources */ = {isa = PBXBuildFile; fileRef = C278DA6FC2B9F0DB87D90A5E /* WebMedia.swift */; };
+		9A091CB27FC359EE18B0D2DE /* SubscriptionsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BE0FC379B9B6937D3B1220CC /* SubscriptionsView.swift */; };
+		9AFAFF114456DE7B5C5ADD25 /* SiteCheck.swift in Sources */ = {isa = PBXBuildFile; fileRef = CAB096A5C5961D0ABA888284 /* SiteCheck.swift */; };
+		9BF5CB203C9FA5083BE57257 /* Logos.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 58638F129DA6309B8E7197A5 /* Logos.xcassets */; };
+		9D2623221D5DA9606509A703 /* ChannelPages.swift in Sources */ = {isa = PBXBuildFile; fileRef = 59D59BA2896E572EB25956F4 /* ChannelPages.swift */; };
+		A4C120D23CAAFAF9CD43D5E1 /* Platforms.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9CD53F2359C9C31A70A37045 /* Platforms.swift */; };
+		A53945F0A36687D749182246 /* Share.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = F8A344770715BEE0FDBF4EC3 /* Share.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		A66A89CE8DFFFE8EAEF3B519 /* Studio.swift in Sources */ = {isa = PBXBuildFile; fileRef = D436D52E7AB17CCFA86B7365 /* Studio.swift */; };
+		AD5A7DFFC570D129158F6B1A /* Platforms.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9CD53F2359C9C31A70A37045 /* Platforms.swift */; };
+		AF6D69A7D5F88117B08F54A5 /* Timeline.swift in Sources */ = {isa = PBXBuildFile; fileRef = 297D5DCA57ECC812F04A74D0 /* Timeline.swift */; };
+		B4F874A1A139D9F45A3BC88E /* Store.swift in Sources */ = {isa = PBXBuildFile; fileRef = 72A803EBDBCA6B2ADB8631DD /* Store.swift */; };
+		C2EB3859BCB4053AE775AC6D /* HotKey.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7CDD49ACE3A4578F5258D964 /* HotKey.swift */; };
+		C4B70DB593C03A7D8F141F4A /* MediaTools.swift in Sources */ = {isa = PBXBuildFile; fileRef = 10EACF7117EA25BB050F7024 /* MediaTools.swift */; };
+		C9C2C211ECE5CD74EEF7C2AF /* Logos.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 58638F129DA6309B8E7197A5 /* Logos.xcassets */; };
+		CD0C9DB4FB15A31A1821291B /* Main.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1EC51C4D73CE277AAE3E9FC4 /* Main.swift */; };
+		D92B5B9506A2BDC849C7B262 /* CookieImport.swift in Sources */ = {isa = PBXBuildFile; fileRef = 126F3EB6B2B1198876E2606C /* CookieImport.swift */; };
+		DCA6248A5398F986CFEFA2A8 /* Controller.swift in Sources */ = {isa = PBXBuildFile; fileRef = DDDA5B465E84A8D3664CC8E9 /* Controller.swift */; };
+		DCD5B9CF64656E31A29D687F /* OriginalMedia.swift in Sources */ = {isa = PBXBuildFile; fileRef = 884A5BF752780E9123B5FB79 /* OriginalMedia.swift */; };
+		E0D090D25A628DDF0117E768 /* LocalConfig.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5F30F6525D59C3801D0AD401 /* LocalConfig.swift */; };
+		E2E35E92CCB84063DDDAB616 /* Intelligence.swift in Sources */ = {isa = PBXBuildFile; fileRef = A8EC3EEF6CA3748BDA9C837E /* Intelligence.swift */; };
+		E5C672B04489AC209A5D843B /* Start.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9599645634939F67E7BFA196 /* Start.swift */; };
+		E951B6CA95251C6DFA9FBB75 /* SiteCheck.swift in Sources */ = {isa = PBXBuildFile; fileRef = CAB096A5C5961D0ABA888284 /* SiteCheck.swift */; };
+		EB0E1818BE15559B2265FDA1 /* ChannelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30AF69FD78D95DDBCFDE7C36 /* ChannelTests.swift */; };
+		EDDF01E0CAE6DD0CBDAA34BA /* NetworkSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4A0172BCB46FFF7E1C5FC72A /* NetworkSettings.swift */; };
+		EE4E6C0A850CE650CBF6BE46 /* AuthenticationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E3D461CE317750C0937BBA30 /* AuthenticationTests.swift */; };
+		FA1910AF92730C35EF517AE6 /* DownloadReview.swift in Sources */ = {isa = PBXBuildFile; fileRef = 03C66F6A39D534F8FA47466A /* DownloadReview.swift */; };
+		FF9097BC856E9D674E5C1BFF /* CookieCloud.swift in Sources */ = {isa = PBXBuildFile; fileRef = 715848A748401A464C02CA00 /* CookieCloud.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		201BB0CD512E330BB8B6C2A0 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = ECA0FA6E92B292D55AA46672 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 777147D26E88201DB185BF25;
+			remoteInfo = "OmniVideo-macOS";
+		};
+		9D346E144DE42AB3BD1B702D /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = ECA0FA6E92B292D55AA46672 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = E0ABAECBF70298B866BF9FC3;
+			remoteInfo = "OmniVideo-iOS";
+		};
+		BDA535795C8111EC059605F8 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = ECA0FA6E92B292D55AA46672 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = E0ABAECBF70298B866BF9FC3;
+			remoteInfo = "OmniVideo-iOS";
+		};
+		DC53903567F16B6270FFD533 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = ECA0FA6E92B292D55AA46672 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 0EAAEBABC2CD63541A7285F7;
+			remoteInfo = Share;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		97716D87869E890CA57B3110 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				A53945F0A36687D749182246 /* Share.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		02F7748BA54D1F63C6E130E6 /* UI-iOS.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = "UI-iOS.xctest"; sourceTree = BUILT_PRODUCTS_DIR; };
+		03C66F6A39D534F8FA47466A /* DownloadReview.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DownloadReview.swift; sourceTree = "<group>"; };
+		10EACF7117EA25BB050F7024 /* MediaTools.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MediaTools.swift; sourceTree = "<group>"; };
+		126F3EB6B2B1198876E2606C /* CookieImport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CookieImport.swift; sourceTree = "<group>"; };
+		1772793A5CF07B50F886FD90 /* Sources.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Sources.swift; sourceTree = "<group>"; };
+		19AED09012C48CFF587298C1 /* OmniVideo.icon */ = {isa = PBXFileReference; lastKnownFileType = wrapper.icon; path = OmniVideo.icon; sourceTree = "<group>"; };
+		1EC51C4D73CE277AAE3E9FC4 /* Main.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Main.swift; sourceTree = "<group>"; };
+		2330420E149232AB8DA2E27C /* Conversion.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Conversion.swift; sourceTree = "<group>"; };
+		2564A6FE63D9EF0B564FD1C2 /* UserFlow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UserFlow.swift; sourceTree = "<group>"; };
+		287F59A3A39B4B41BAD93B8F /* Refresh.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Refresh.swift; sourceTree = "<group>"; };
+		297D5DCA57ECC812F04A74D0 /* Timeline.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Timeline.swift; sourceTree = "<group>"; };
+		30AF69FD78D95DDBCFDE7C36 /* ChannelTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChannelTests.swift; sourceTree = "<group>"; };
+		360D8F42360AFBDBBAB227CD /* PublicChannel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PublicChannel.swift; sourceTree = "<group>"; };
+		4A0172BCB46FFF7E1C5FC72A /* NetworkSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NetworkSettings.swift; sourceTree = "<group>"; };
+		58638F129DA6309B8E7197A5 /* Logos.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Logos.xcassets; sourceTree = "<group>"; };
+		59D59BA2896E572EB25956F4 /* ChannelPages.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChannelPages.swift; sourceTree = "<group>"; };
+		5D484BF6EB3694B36CED0B05 /* SiteViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SiteViews.swift; sourceTree = "<group>"; };
+		5F30F6525D59C3801D0AD401 /* LocalConfig.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalConfig.swift; sourceTree = "<group>"; };
+		70B4223D3AA4A9102B3E5C33 /* Transfer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Transfer.swift; sourceTree = "<group>"; };
+		715848A748401A464C02CA00 /* CookieCloud.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CookieCloud.swift; sourceTree = "<group>"; };
+		72A803EBDBCA6B2ADB8631DD /* Store.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Store.swift; sourceTree = "<group>"; };
+		76AEC5151CB8294360FFDE82 /* Tests-macOS.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = "Tests-macOS.xctest"; sourceTree = BUILT_PRODUCTS_DIR; };
+		77170A975317C48D8BEE8F7C /* PlatformTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlatformTests.swift; sourceTree = "<group>"; };
+		7C0B87BEBE84F33F3D0108B7 /* Forms.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Forms.swift; sourceTree = "<group>"; };
+		7CDD49ACE3A4578F5258D964 /* HotKey.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HotKey.swift; sourceTree = "<group>"; };
+		884A5BF752780E9123B5FB79 /* OriginalMedia.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OriginalMedia.swift; sourceTree = "<group>"; };
+		899CDD9004AF055BCBE89B32 /* Presets.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Presets.swift; sourceTree = "<group>"; };
+		9599645634939F67E7BFA196 /* Start.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Start.swift; sourceTree = "<group>"; };
+		9930131B1BA1E23B830359EC /* Access.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Access.swift; sourceTree = "<group>"; };
+		99828E76D4B22EF16828846B /* Library.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Library.swift; sourceTree = "<group>"; };
+		9CD53F2359C9C31A70A37045 /* Platforms.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Platforms.swift; sourceTree = "<group>"; };
+		A781ACDF58EBD954E4A8A120 /* FeedRulesTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FeedRulesTests.swift; sourceTree = "<group>"; };
+		A8EC3EEF6CA3748BDA9C837E /* Intelligence.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Intelligence.swift; sourceTree = "<group>"; };
+		B79331A38BB1C3C7F6A34C99 /* Workflow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Workflow.swift; sourceTree = "<group>"; };
+		BE0FC379B9B6937D3B1220CC /* SubscriptionsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SubscriptionsView.swift; sourceTree = "<group>"; };
+		C278DA6FC2B9F0DB87D90A5E /* WebMedia.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WebMedia.swift; sourceTree = "<group>"; };
+		C2E892A1A556888907458322 /* Tests-iOS.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = "Tests-iOS.xctest"; sourceTree = BUILT_PRODUCTS_DIR; };
+		C7E6AF7FDC6547A129345046 /* Subscriptions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Subscriptions.swift; sourceTree = "<group>"; };
+		C925A4B9686884AC3A5E0CBA /* Engine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Engine.swift; sourceTree = "<group>"; };
+		CAB096A5C5961D0ABA888284 /* SiteCheck.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SiteCheck.swift; sourceTree = "<group>"; };
+		D436D52E7AB17CCFA86B7365 /* Studio.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Studio.swift; sourceTree = "<group>"; };
+		D5D4F335B08567C0850A436E /* OmniVideo.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = OmniVideo.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		D617ACB6E48C1594804AE79E /* OmniVideo.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = OmniVideo.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		DDDA5B465E84A8D3664CC8E9 /* Controller.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Controller.swift; sourceTree = "<group>"; };
+		DE3599E9B5B2FA3FB1E88A77 /* Navigation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Navigation.swift; sourceTree = "<group>"; };
+		E3D461CE317750C0937BBA30 /* AuthenticationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthenticationTests.swift; sourceTree = "<group>"; };
+		F39D822348241F93EA1A4E09 /* Collections.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Collections.swift; sourceTree = "<group>"; };
+		F5C43B68680DBD0EA85C401B /* CloudSync.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CloudSync.swift; sourceTree = "<group>"; };
+		F8A344770715BEE0FDBF4EC3 /* Share.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = Share.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		1BB9F1B29E5A2A00400098C3 /* Design */ = {
+			isa = PBXGroup;
+			children = (
+				19AED09012C48CFF587298C1 /* OmniVideo.icon */,
+			);
+			path = Design;
+			sourceTree = "<group>";
+		};
+		4ACA0ABC3C3C29BE0DD2091B /* Share */ = {
+			isa = PBXGroup;
+			children = (
+				DDDA5B465E84A8D3664CC8E9 /* Controller.swift */,
+			);
+			path = Share;
+			sourceTree = "<group>";
+		};
+		579CF368D9832E89EDE411AE /* Apps */ = {
+			isa = PBXGroup;
+			children = (
+				9930131B1BA1E23B830359EC /* Access.swift */,
+				59D59BA2896E572EB25956F4 /* ChannelPages.swift */,
+				F5C43B68680DBD0EA85C401B /* CloudSync.swift */,
+				F39D822348241F93EA1A4E09 /* Collections.swift */,
+				2330420E149232AB8DA2E27C /* Conversion.swift */,
+				715848A748401A464C02CA00 /* CookieCloud.swift */,
+				126F3EB6B2B1198876E2606C /* CookieImport.swift */,
+				03C66F6A39D534F8FA47466A /* DownloadReview.swift */,
+				C925A4B9686884AC3A5E0CBA /* Engine.swift */,
+				7C0B87BEBE84F33F3D0108B7 /* Forms.swift */,
+				7CDD49ACE3A4578F5258D964 /* HotKey.swift */,
+				A8EC3EEF6CA3748BDA9C837E /* Intelligence.swift */,
+				99828E76D4B22EF16828846B /* Library.swift */,
+				5F30F6525D59C3801D0AD401 /* LocalConfig.swift */,
+				58638F129DA6309B8E7197A5 /* Logos.xcassets */,
+				1EC51C4D73CE277AAE3E9FC4 /* Main.swift */,
+				10EACF7117EA25BB050F7024 /* MediaTools.swift */,
+				DE3599E9B5B2FA3FB1E88A77 /* Navigation.swift */,
+				4A0172BCB46FFF7E1C5FC72A /* NetworkSettings.swift */,
+				884A5BF752780E9123B5FB79 /* OriginalMedia.swift */,
+				9CD53F2359C9C31A70A37045 /* Platforms.swift */,
+				899CDD9004AF055BCBE89B32 /* Presets.swift */,
+				360D8F42360AFBDBBAB227CD /* PublicChannel.swift */,
+				287F59A3A39B4B41BAD93B8F /* Refresh.swift */,
+				CAB096A5C5961D0ABA888284 /* SiteCheck.swift */,
+				5D484BF6EB3694B36CED0B05 /* SiteViews.swift */,
+				1772793A5CF07B50F886FD90 /* Sources.swift */,
+				9599645634939F67E7BFA196 /* Start.swift */,
+				72A803EBDBCA6B2ADB8631DD /* Store.swift */,
+				D436D52E7AB17CCFA86B7365 /* Studio.swift */,
+				C7E6AF7FDC6547A129345046 /* Subscriptions.swift */,
+				BE0FC379B9B6937D3B1220CC /* SubscriptionsView.swift */,
+				297D5DCA57ECC812F04A74D0 /* Timeline.swift */,
+				70B4223D3AA4A9102B3E5C33 /* Transfer.swift */,
+				C278DA6FC2B9F0DB87D90A5E /* WebMedia.swift */,
+			);
+			path = Apps;
+			sourceTree = "<group>";
+		};
+		AE4A5C9FABA0B0D2985F626B /* Tests */ = {
+			isa = PBXGroup;
+			children = (
+				E3D461CE317750C0937BBA30 /* AuthenticationTests.swift */,
+				30AF69FD78D95DDBCFDE7C36 /* ChannelTests.swift */,
+				A781ACDF58EBD954E4A8A120 /* FeedRulesTests.swift */,
+				77170A975317C48D8BEE8F7C /* PlatformTests.swift */,
+				B79331A38BB1C3C7F6A34C99 /* Workflow.swift */,
+			);
+			path = Tests;
+			sourceTree = "<group>";
+		};
+		CD1CC2ADF5336CF4B11016FD = {
+			isa = PBXGroup;
+			children = (
+				579CF368D9832E89EDE411AE /* Apps */,
+				1BB9F1B29E5A2A00400098C3 /* Design */,
+				4ACA0ABC3C3C29BE0DD2091B /* Share */,
+				AE4A5C9FABA0B0D2985F626B /* Tests */,
+				F66FE75C626C5FA252288462 /* UITests */,
+				EC5DF9BB1C226423A9E7B4B5 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		EC5DF9BB1C226423A9E7B4B5 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				D5D4F335B08567C0850A436E /* OmniVideo.app */,
+				D617ACB6E48C1594804AE79E /* OmniVideo.app */,
+				F8A344770715BEE0FDBF4EC3 /* Share.appex */,
+				C2E892A1A556888907458322 /* Tests-iOS.xctest */,
+				76AEC5151CB8294360FFDE82 /* Tests-macOS.xctest */,
+				02F7748BA54D1F63C6E130E6 /* UI-iOS.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		F66FE75C626C5FA252288462 /* UITests */ = {
+			isa = PBXGroup;
+			children = (
+				2564A6FE63D9EF0B564FD1C2 /* UserFlow.swift */,
+			);
+			path = UITests;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		0EAAEBABC2CD63541A7285F7 /* Share */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = FC35344BB226CDC1A85D0BE9 /* Build configuration list for PBXNativeTarget "Share" */;
+			buildPhases = (
+				CF408C93299ACC8C305A9BAB /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = Share;
+			packageProductDependencies = (
+			);
+			productName = Share;
+			productReference = F8A344770715BEE0FDBF4EC3 /* Share.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+		12F1B221C14BDEC79E219DCA /* Tests-iOS */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 319CCC470DB1B1B0D4E3D008 /* Build configuration list for PBXNativeTarget "Tests-iOS" */;
+			buildPhases = (
+				4A15BD60FF892F8D3436CFC4 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				2A81853B4478438D3215F6E0 /* PBXTargetDependency */,
+			);
+			name = "Tests-iOS";
+			packageProductDependencies = (
+			);
+			productName = "Tests-iOS";
+			productReference = C2E892A1A556888907458322 /* Tests-iOS.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		460BF402DDCC1CDBA5DFBBBA /* Tests-macOS */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 8D6CC8A45E4E25354D3FCB7A /* Build configuration list for PBXNativeTarget "Tests-macOS" */;
+			buildPhases = (
+				18FDEAA82326B6CF1278ED32 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				AD76C472079B66F5C1B68878 /* PBXTargetDependency */,
+			);
+			name = "Tests-macOS";
+			packageProductDependencies = (
+			);
+			productName = "Tests-macOS";
+			productReference = 76AEC5151CB8294360FFDE82 /* Tests-macOS.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		777147D26E88201DB185BF25 /* OmniVideo-macOS */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = B140636A994225153AAB8D7B /* Build configuration list for PBXNativeTarget "OmniVideo-macOS" */;
+			buildPhases = (
+				E2A40FD181A9E3C9B94FD822 /* Sources */,
+				C368394DD6DA29007282C1C8 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = "OmniVideo-macOS";
+			packageProductDependencies = (
+			);
+			productName = "OmniVideo-macOS";
+			productReference = D617ACB6E48C1594804AE79E /* OmniVideo.app */;
+			productType = "com.apple.product-type.application";
+		};
+		CD23D1A9D7764BC2DDFCECA5 /* UI-iOS */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 8BA1B3535FC8920A78B14BDA /* Build configuration list for PBXNativeTarget "UI-iOS" */;
+			buildPhases = (
+				0870C14D58C91458A142441B /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				02B5444586AFFF3574791066 /* PBXTargetDependency */,
+			);
+			name = "UI-iOS";
+			packageProductDependencies = (
+			);
+			productName = "UI-iOS";
+			productReference = 02F7748BA54D1F63C6E130E6 /* UI-iOS.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+		E0ABAECBF70298B866BF9FC3 /* OmniVideo-iOS */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 128BFE3624B15508A0D916C4 /* Build configuration list for PBXNativeTarget "OmniVideo-iOS" */;
+			buildPhases = (
+				647CF96F678E74800A3C5C94 /* Sources */,
+				8E7D388FEB4C78B6FDB9C684 /* Resources */,
+				97716D87869E890CA57B3110 /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				BE2C03E20F5E6D3E590CE13E /* PBXTargetDependency */,
+			);
+			name = "OmniVideo-iOS";
+			packageProductDependencies = (
+			);
+			productName = "OmniVideo-iOS";
+			productReference = D5D4F335B08567C0850A436E /* OmniVideo.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		ECA0FA6E92B292D55AA46672 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					0EAAEBABC2CD63541A7285F7 = {
+						ProvisioningStyle = Automatic;
+					};
+					12F1B221C14BDEC79E219DCA = {
+						ProvisioningStyle = Automatic;
+					};
+					460BF402DDCC1CDBA5DFBBBA = {
+						ProvisioningStyle = Automatic;
+					};
+					777147D26E88201DB185BF25 = {
+						ProvisioningStyle = Automatic;
+					};
+					CD23D1A9D7764BC2DDFCECA5 = {
+						ProvisioningStyle = Automatic;
+						TestTargetID = E0ABAECBF70298B866BF9FC3;
+					};
+					E0ABAECBF70298B866BF9FC3 = {
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = 86037B3E9C45E0FD12F860F2 /* Build configuration list for PBXProject "OmniVideo" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = CD1CC2ADF5336CF4B11016FD;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = EC5DF9BB1C226423A9E7B4B5 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				777147D26E88201DB185BF25 /* OmniVideo-macOS */,
+				E0ABAECBF70298B866BF9FC3 /* OmniVideo-iOS */,
+				0EAAEBABC2CD63541A7285F7 /* Share */,
+				460BF402DDCC1CDBA5DFBBBA /* Tests-macOS */,
+				12F1B221C14BDEC79E219DCA /* Tests-iOS */,
+				CD23D1A9D7764BC2DDFCECA5 /* UI-iOS */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		8E7D388FEB4C78B6FDB9C684 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				9BF5CB203C9FA5083BE57257 /* Logos.xcassets in Resources */,
+				0383EC06E4A78790A20B1566 /* OmniVideo.icon in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C368394DD6DA29007282C1C8 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C9C2C211ECE5CD74EEF7C2AF /* Logos.xcassets in Resources */,
+				4317C6C3FC217F74FDBE88C3 /* OmniVideo.icon in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		0870C14D58C91458A142441B /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				0A79C8B04A9FD34C3FEE1DC7 /* UserFlow.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		18FDEAA82326B6CF1278ED32 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				90DCE464A2F4104BF6942D4E /* AuthenticationTests.swift in Sources */,
+				545285C83A1A0619DA95C3C4 /* ChannelTests.swift in Sources */,
+				310FDAD1401AD9E7AA474D42 /* FeedRulesTests.swift in Sources */,
+				5C53B772969BE3FF9E719F7C /* PlatformTests.swift in Sources */,
+				5F2A7665F59A216E6E4C7B9B /* Workflow.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		4A15BD60FF892F8D3436CFC4 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				EE4E6C0A850CE650CBF6BE46 /* AuthenticationTests.swift in Sources */,
+				EB0E1818BE15559B2265FDA1 /* ChannelTests.swift in Sources */,
+				84724260A72FF47FC5CCBDAC /* FeedRulesTests.swift in Sources */,
+				6E0E0B6ACFA7A81C44D7D72E /* PlatformTests.swift in Sources */,
+				041A2BCAC1E5826D3F999522 /* Workflow.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		647CF96F678E74800A3C5C94 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				1B2A976912B9D8492EE0CAF7 /* Access.swift in Sources */,
+				60594F57A57357F2DE5F11EC /* ChannelPages.swift in Sources */,
+				85C5A2255F6B8E4B8BDA2375 /* CloudSync.swift in Sources */,
+				42EDC685A7546D13E47F55B9 /* Collections.swift in Sources */,
+				6F27CF81D440687B5E08BC27 /* Conversion.swift in Sources */,
+				FF9097BC856E9D674E5C1BFF /* CookieCloud.swift in Sources */,
+				97BA330B7539E9A135BC6D4A /* CookieImport.swift in Sources */,
+				FA1910AF92730C35EF517AE6 /* DownloadReview.swift in Sources */,
+				525A67FE6E3DA4E2B4E49AAB /* Engine.swift in Sources */,
+				27155418B8DFAD653989B300 /* Forms.swift in Sources */,
+				C2EB3859BCB4053AE775AC6D /* HotKey.swift in Sources */,
+				0E110413DD850C0F4D13DA17 /* Intelligence.swift in Sources */,
+				77696D40ED1608F2C50BF399 /* Library.swift in Sources */,
+				0AF6EA7B6C4EB6A8A50869FD /* LocalConfig.swift in Sources */,
+				662CA3BD92C8175F9B0FF2E3 /* Main.swift in Sources */,
+				5050EA1C1D233E6EB6C782D2 /* MediaTools.swift in Sources */,
+				2E301B5CFDA161048497DABB /* Navigation.swift in Sources */,
+				EDDF01E0CAE6DD0CBDAA34BA /* NetworkSettings.swift in Sources */,
+				45F5CE385574AD4286AFFBAB /* OriginalMedia.swift in Sources */,
+				A4C120D23CAAFAF9CD43D5E1 /* Platforms.swift in Sources */,
+				3D422D9F7DC8E09C533CF99D /* Presets.swift in Sources */,
+				785F3C23A096CA5B2A6578FA /* PublicChannel.swift in Sources */,
+				2C03EC6BDC6502BC3D0D933C /* Refresh.swift in Sources */,
+				E951B6CA95251C6DFA9FBB75 /* SiteCheck.swift in Sources */,
+				8F196DE983F0646FB1AA44CE /* SiteViews.swift in Sources */,
+				3183B06434DB2150A0FC5162 /* Sources.swift in Sources */,
+				026E71DED76948266DE497C2 /* Start.swift in Sources */,
+				B4F874A1A139D9F45A3BC88E /* Store.swift in Sources */,
+				A66A89CE8DFFFE8EAEF3B519 /* Studio.swift in Sources */,
+				7DEE3384F7E4572759F64DE8 /* Subscriptions.swift in Sources */,
+				817EB8314852D118E3D734DA /* SubscriptionsView.swift in Sources */,
+				AF6D69A7D5F88117B08F54A5 /* Timeline.swift in Sources */,
+				38FF0CE572512DB534010C86 /* Transfer.swift in Sources */,
+				5588AFE840855EAC9383669C /* WebMedia.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		CF408C93299ACC8C305A9BAB /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				DCA6248A5398F986CFEFA2A8 /* Controller.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		E2A40FD181A9E3C9B94FD822 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				3E7C7B5675D9D63596DC03C5 /* Access.swift in Sources */,
+				9D2623221D5DA9606509A703 /* ChannelPages.swift in Sources */,
+				7DBDCCBABB7FA1865B101B90 /* CloudSync.swift in Sources */,
+				09CC7DFFAC044FDF55FA15BA /* Collections.swift in Sources */,
+				6A693BBF4F99EA27CBEA683A /* Conversion.swift in Sources */,
+				3D3D983FD90F7946C59FA040 /* CookieCloud.swift in Sources */,
+				D92B5B9506A2BDC849C7B262 /* CookieImport.swift in Sources */,
+				2B231EA31966DEC06D9E712F /* DownloadReview.swift in Sources */,
+				1BC41F03ACB9D134C778B7F9 /* Engine.swift in Sources */,
+				7C40815356D56B19D82054BF /* Forms.swift in Sources */,
+				82E1088E5C9946BA41C4395B /* HotKey.swift in Sources */,
+				E2E35E92CCB84063DDDAB616 /* Intelligence.swift in Sources */,
+				572C43F7E43FC63D02855FC5 /* Library.swift in Sources */,
+				E0D090D25A628DDF0117E768 /* LocalConfig.swift in Sources */,
+				CD0C9DB4FB15A31A1821291B /* Main.swift in Sources */,
+				C4B70DB593C03A7D8F141F4A /* MediaTools.swift in Sources */,
+				934A21974075689E4522CB04 /* Navigation.swift in Sources */,
+				639369B5ADFB900968BC7F96 /* NetworkSettings.swift in Sources */,
+				DCD5B9CF64656E31A29D687F /* OriginalMedia.swift in Sources */,
+				AD5A7DFFC570D129158F6B1A /* Platforms.swift in Sources */,
+				3C3F6B53B7A7A237DB00CC57 /* Presets.swift in Sources */,
+				64AA10E0350EE2F8038ADA8F /* PublicChannel.swift in Sources */,
+				4ECC6B3A9F036C6C395B70D4 /* Refresh.swift in Sources */,
+				9AFAFF114456DE7B5C5ADD25 /* SiteCheck.swift in Sources */,
+				8FE7426FED4C94AB25679D26 /* SiteViews.swift in Sources */,
+				0BF3BCA95CA09AE3FDE9089A /* Sources.swift in Sources */,
+				E5C672B04489AC209A5D843B /* Start.swift in Sources */,
+				63559A04278F6C34DC5176B8 /* Store.swift in Sources */,
+				175F655463E864648BEDAD1F /* Studio.swift in Sources */,
+				253207FDF796820AB25C8E6A /* Subscriptions.swift in Sources */,
+				9A091CB27FC359EE18B0D2DE /* SubscriptionsView.swift in Sources */,
+				505A58171A311DD46117AE30 /* Timeline.swift in Sources */,
+				37E2D49FEC3E3E20D500508A /* Transfer.swift in Sources */,
+				97DD020286B9AA151B5B14DB /* WebMedia.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		02B5444586AFFF3574791066 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = E0ABAECBF70298B866BF9FC3 /* OmniVideo-iOS */;
+			targetProxy = BDA535795C8111EC059605F8 /* PBXContainerItemProxy */;
+		};
+		2A81853B4478438D3215F6E0 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = E0ABAECBF70298B866BF9FC3 /* OmniVideo-iOS */;
+			targetProxy = 9D346E144DE42AB3BD1B702D /* PBXContainerItemProxy */;
+		};
+		AD76C472079B66F5C1B68878 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 777147D26E88201DB185BF25 /* OmniVideo-macOS */;
+			targetProxy = 201BB0CD512E330BB8B6C2A0 /* PBXContainerItemProxy */;
+		};
+		BE2C03E20F5E6D3E590CE13E /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 0EAAEBABC2CD63541A7285F7 /* Share */;
+			targetProxy = DC53903567F16B6270FFD533 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		0306C9952580C7634AFBF9F4 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ARCHS = arm64;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 7;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEPLOYMENT_POSTPROCESSING = YES;
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				MACOSX_DEPLOYMENT_TARGET = 26.0;
+				MARKETING_VERSION = 0.1.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = com.bevelic.omnivideo;
+				PRODUCT_NAME = OmniVideo;
+				STRIP_INSTALLED_PRODUCT = YES;
+				STRIP_STYLE = debugging;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		234436EF32E02827B777A1BA /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = OmniVideo;
+				CODE_SIGN_ENTITLEMENTS = Config/App.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				INFOPLIST_FILE = Config/iOS.plist;
+				INFOPLIST_KEY_LSSupportsOpeningDocumentsInPlace = YES;
+				INFOPLIST_KEY_NSLocalNetworkUsageDescription = "访问你添加的局域网媒体源。";
+				INFOPLIST_KEY_NSSpeechRecognitionUsageDescription = "使用本机语音识别为选定影片生成字幕。";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIFileSharingEnabled = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				"LIBRARY_SEARCH_PATHS[sdk=iphoneos*]" = "$(SRCROOT)/Core/target/aarch64-apple-ios/release";
+				"LIBRARY_SEARCH_PATHS[sdk=iphonesimulator*]" = "$(SRCROOT)/Core/target/aarch64-apple-ios-sim/release";
+				"LIBRARY_SEARCH_PATHS[sdk=macosx*]" = "$(SRCROOT)/Core/target/aarch64-apple-darwin/release";
+				OTHER_LDFLAGS = "-lovcore";
+				SDKROOT = iphoneos;
+				SWIFT_OBJC_BRIDGING_HEADER = Core/Bridge.h;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		27D661DB2DEB185A5D7ECC05 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				COMBINE_HIDPI_IMAGES = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.bevelic.omnivideo.tests;
+				PRODUCT_NAME = OmniVideoTests;
+				SDKROOT = macosx;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/OmniVideo.app/Contents/MacOS/OmniVideo";
+			};
+			name = Release;
+		};
+		2C353EB985A5377EDCACD025 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.bevelic.omnivideo.uitests;
+				PRODUCT_NAME = OmniVideoUITests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = "OmniVideo-iOS";
+			};
+			name = Debug;
+		};
+		30B5B3C257024A0E55F7D39C /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				COMBINE_HIDPI_IMAGES = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.bevelic.omnivideo.tests;
+				PRODUCT_NAME = OmniVideoTests;
+				SDKROOT = macosx;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/OmniVideo.app/Contents/MacOS/OmniVideo";
+			};
+			name = Debug;
+		};
+		4D6B470A5CFCAFC0ADB0C912 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = OmniVideo;
+				CODE_SIGN_ENTITLEMENTS = Config/App.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				INFOPLIST_FILE = Config/iOS.plist;
+				INFOPLIST_KEY_LSSupportsOpeningDocumentsInPlace = YES;
+				INFOPLIST_KEY_NSLocalNetworkUsageDescription = "访问你添加的局域网媒体源。";
+				INFOPLIST_KEY_NSSpeechRecognitionUsageDescription = "使用本机语音识别为选定影片生成字幕。";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIFileSharingEnabled = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				"LIBRARY_SEARCH_PATHS[sdk=iphoneos*]" = "$(SRCROOT)/Core/target/aarch64-apple-ios/release";
+				"LIBRARY_SEARCH_PATHS[sdk=iphonesimulator*]" = "$(SRCROOT)/Core/target/aarch64-apple-ios-sim/release";
+				"LIBRARY_SEARCH_PATHS[sdk=macosx*]" = "$(SRCROOT)/Core/target/aarch64-apple-darwin/release";
+				OTHER_LDFLAGS = "-lovcore";
+				SDKROOT = iphoneos;
+				SWIFT_OBJC_BRIDGING_HEADER = Core/Bridge.h;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		54FC8553095F9431EF28CB6A /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = OmniVideo;
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.video";
+				INFOPLIST_KEY_NSLocalNetworkUsageDescription = "访问你添加的局域网媒体源。";
+				INFOPLIST_KEY_NSSpeechRecognitionUsageDescription = "使用本机语音识别为选定影片生成字幕。";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				"LIBRARY_SEARCH_PATHS[sdk=iphoneos*]" = "$(SRCROOT)/Core/target/aarch64-apple-ios/release";
+				"LIBRARY_SEARCH_PATHS[sdk=iphonesimulator*]" = "$(SRCROOT)/Core/target/aarch64-apple-ios-sim/release";
+				"LIBRARY_SEARCH_PATHS[sdk=macosx*]" = "$(SRCROOT)/Core/target/aarch64-apple-darwin/release";
+				OTHER_LDFLAGS = "-lovcore";
+				SDKROOT = macosx;
+				SWIFT_OBJC_BRIDGING_HEADER = Core/Bridge.h;
+			};
+			name = Release;
+		};
+		5E669816850944C897D8D34F /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ARCHS = arm64;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 7;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				MACOSX_DEPLOYMENT_TARGET = 26.0;
+				MARKETING_VERSION = 0.1.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = com.bevelic.omnivideo;
+				PRODUCT_NAME = OmniVideo;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		774350988E05F2EBFB1BAE53 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.bevelic.omnivideo.uitests;
+				PRODUCT_NAME = OmniVideoUITests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = "OmniVideo-iOS";
+			};
+			name = Release;
+		};
+		8A87D8144AA172896B3D9880 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = Config/Share.entitlements;
+				INFOPLIST_FILE = Config/Share.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.bevelic.omnivideo.share;
+				PRODUCT_NAME = OmniVideoShare;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		A3CDEBB43346623653AF4018 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.bevelic.omnivideo.tests;
+				PRODUCT_NAME = OmniVideoTests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/OmniVideo.app/OmniVideo";
+			};
+			name = Debug;
+		};
+		A8456749A94BABEE55553C52 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = Config/Share.entitlements;
+				INFOPLIST_FILE = Config/Share.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.bevelic.omnivideo.share;
+				PRODUCT_NAME = OmniVideoShare;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		BAF2ED5BF616EBB25D6DD026 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = OmniVideo;
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.video";
+				INFOPLIST_KEY_NSLocalNetworkUsageDescription = "访问你添加的局域网媒体源。";
+				INFOPLIST_KEY_NSSpeechRecognitionUsageDescription = "使用本机语音识别为选定影片生成字幕。";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				"LIBRARY_SEARCH_PATHS[sdk=iphoneos*]" = "$(SRCROOT)/Core/target/aarch64-apple-ios/release";
+				"LIBRARY_SEARCH_PATHS[sdk=iphonesimulator*]" = "$(SRCROOT)/Core/target/aarch64-apple-ios-sim/release";
+				"LIBRARY_SEARCH_PATHS[sdk=macosx*]" = "$(SRCROOT)/Core/target/aarch64-apple-darwin/release";
+				OTHER_LDFLAGS = "-lovcore";
+				SDKROOT = macosx;
+				SWIFT_OBJC_BRIDGING_HEADER = Core/Bridge.h;
+			};
+			name = Debug;
+		};
+		CF2C0FB69B51BB94D7F8FFA0 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.bevelic.omnivideo.tests;
+				PRODUCT_NAME = OmniVideoTests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/OmniVideo.app/OmniVideo";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		128BFE3624B15508A0D916C4 /* Build configuration list for PBXNativeTarget "OmniVideo-iOS" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				234436EF32E02827B777A1BA /* Debug */,
+				4D6B470A5CFCAFC0ADB0C912 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		319CCC470DB1B1B0D4E3D008 /* Build configuration list for PBXNativeTarget "Tests-iOS" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A3CDEBB43346623653AF4018 /* Debug */,
+				CF2C0FB69B51BB94D7F8FFA0 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		86037B3E9C45E0FD12F860F2 /* Build configuration list for PBXProject "OmniVideo" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				5E669816850944C897D8D34F /* Debug */,
+				0306C9952580C7634AFBF9F4 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		8BA1B3535FC8920A78B14BDA /* Build configuration list for PBXNativeTarget "UI-iOS" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				2C353EB985A5377EDCACD025 /* Debug */,
+				774350988E05F2EBFB1BAE53 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		8D6CC8A45E4E25354D3FCB7A /* Build configuration list for PBXNativeTarget "Tests-macOS" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				30B5B3C257024A0E55F7D39C /* Debug */,
+				27D661DB2DEB185A5D7ECC05 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		B140636A994225153AAB8D7B /* Build configuration list for PBXNativeTarget "OmniVideo-macOS" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				BAF2ED5BF616EBB25D6DD026 /* Debug */,
+				54FC8553095F9431EF28CB6A /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		FC35344BB226CDC1A85D0BE9 /* Build configuration list for PBXNativeTarget "Share" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A8456749A94BABEE55553C52 /* Debug */,
+				8A87D8144AA172896B3D9880 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = ECA0FA6E92B292D55AA46672 /* Project object */;
+}
