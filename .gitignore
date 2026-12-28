@@ -11,6 +11,7 @@ DerivedData/
 *.sqlite*
 cookiecloud.json
 network.json
+destinations.json
 auth.txt
 cookies.txt
 site-*.txt

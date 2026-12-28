@@ -56,6 +56,7 @@ enum CloudSync {
     plans[host] = plan
     latest.cloudPlans = plans
     latest.sites[host] = .cloud
+    latest.browserLogins?.remove(host)
     try LocalConfig.shared.save(jar, as: "site/" + host)
     try latest.persist()
     try await verify(host, using: latest, plan: plan)

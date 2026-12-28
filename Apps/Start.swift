@@ -25,6 +25,7 @@ struct Start: View {
     return nil
   }
   var body: some View {
+    @Bindable var settings = store
     GeometryReader { geometry in
       ScrollView {
         VStack(spacing: 0) {
@@ -43,6 +44,10 @@ struct Start: View {
             Button("添加订阅…", systemImage: "dot.radiowaves.left.and.right") { subscribe() }
           }.buttonStyle(.plain).font(.callout.weight(.medium)).foregroundStyle(.secondary).padding(
             .top, 18)
+          FolderPicker(directory: $settings.library.directory)
+            .font(.callout).padding(.horizontal, 16).padding(.vertical, 10)
+            .glassEffect(.regular, in: .capsule).frame(maxWidth: 430).padding(.top, 18)
+            .onChange(of: settings.library.directory) { store.persist() }
           let pinned = store.library.homeSites
           let columns = max(1, min(pinned.count + 1, Int(min(680, geometry.size.width - 48) / 64)))
           LazyVGrid(
@@ -67,7 +72,7 @@ struct Start: View {
                 Text("全部平台").lineLimit(1).minimumScaleFactor(0.7)
               }.frame(maxWidth: .infinity).contentShape(Rectangle())
             }
-          }.buttonStyle(.plain).font(.caption).padding(.top, 40)
+          }.buttonStyle(.plain).font(.caption).padding(.top, 26)
           #if os(iOS)
             if let shared = store.library.sharedLinks, !shared.isEmpty {
               VStack(alignment: .leading, spacing: 12) {

@@ -53,71 +53,98 @@ func render(
   try await session.export(to: dest, as: profile == .audio ? .m4a : .mp4)
 }
 func prepare(_ job: Job, progress: (@Sendable (Double) -> Void)? = nil) async throws -> Job {
-  var result = job
-  if job.file == nil {
-    var source = job.staging
-    try Task.checkCancellation()
-    if !FileManager.default.fileExists(atPath: source.path), job.source.isFileURL {
-      let granted = job.source.startAccessingSecurityScopedResource()
-      defer { if granted { job.source.stopAccessingSecurityScopedResource() } }
-      try FileManager.default.copyItem(at: job.source, to: source)
+  guard job.file == nil else {
+    var saved = job
+    saved.stage = .ready
+    saved.detail = ""
+    return saved
+  }
+  var result = try await assemble(job, progress: progress)
+  guard let file = result.file else { throw Problem("下载的媒体文件不存在。") }
+  if job.customTitle != true {
+    if result.title == job.source.displayTitle,
+      let metadata = try? await AVURLAsset(url: file).load(.commonMetadata),
+      let item = AVMetadataItem.metadataItems(
+        from: metadata, filteredByIdentifier: .commonIdentifierTitle
+      ).first,
+      let embedded = try? await item.load(.stringValue),
+      let title = MediaName.clean(embedded, site: job.platform)
+    {
+      result.title = title
     }
-    #if os(macOS)
-      if job.webpage == true, job.profile == .original {
-        if WebMedia.original(in: job.workspace) == nil {
-          if let title = try await WebMedia.download(job, progress: progress),
-            job.customTitle != true
-          {
-            result.title = title
-          }
-        }
-        guard let original = WebMedia.original(in: job.workspace) else {
-          throw Problem("找不到下载的原始文件。")
-        }
-        let info = try await OriginalMedia.inspect(original)
-        result.trackSummary = info.summary
-        result.duration = info.duration
-        result.local = job.id.uuidString + "/" + original.lastPathComponent
-        result.stage = .ready
-        result.detail = ""
-        return result
-      }
-      if job.webpage == true && !FileManager.default.fileExists(atPath: source.path) {
-        if let title = try await WebMedia.download(job, progress: progress), job.customTitle != true
+    result.title = MediaName.clean(result.title, site: job.platform) ?? job.source.displayTitle
+  }
+  let named = job.workspace.appendingPathComponent(result.fileStem + "." + file.pathExtension)
+  if file != named {
+    try FileManager.default.moveItem(at: file, to: named)
+    result.local = job.id.uuidString + "/" + named.lastPathComponent
+  }
+  return result
+}
+
+private func assemble(_ job: Job, progress: (@Sendable (Double) -> Void)?) async throws -> Job {
+  var result = job
+  var source = job.staging
+  try Task.checkCancellation()
+  if !FileManager.default.fileExists(atPath: source.path), job.source.isFileURL {
+    let granted = job.source.startAccessingSecurityScopedResource()
+    defer { if granted { job.source.stopAccessingSecurityScopedResource() } }
+    try FileManager.default.copyItem(at: job.source, to: source)
+  }
+  #if os(macOS)
+    if job.webpage == true, job.profile == .original {
+      if WebMedia.original(in: job.workspace) == nil {
+        if let title = try await WebMedia.download(job, progress: progress),
+          job.customTitle != true
         {
           result.title = title
         }
       }
-    #endif
-    do { result.duration = try await probe(source) } catch {
-      try Task.checkCancellation()
-      #if os(macOS)
-        if job.webpage == true && job.profile != .audio && error is UnplayableMedia {
-          // Keep the downloaded original if AVFoundation cannot decode its video track.
-          let copy = try await ExportFormat.compatibleCopy(source)
-          result.duration = try await probe(copy)
-          source = copy
-        } else {
-          try rejectInvalidSource(job, source: source, reason: error)
-        }
-      #else
-        try rejectInvalidSource(job, source: source, reason: error)
-      #endif
-    }
-    if job.profile == .audio || (job.profile != .original && job.webpage != true) {
-      let audio = job.profile == .audio ? ExportFormat(rawValue: job.audioType ?? "m4a") : nil
-      let next = job.workspace.appendingPathComponent(
-        UUID().uuidString + "." + (audio?.rawValue ?? "mp4"))
-      if let audio {
-        try await audio.convert(source, to: next)
-      } else {
-        try await render(source, to: next, profile: job.profile)
+      guard let original = WebMedia.original(in: job.workspace) else {
+        throw Problem("找不到下载的原始文件。")
       }
-      result.duration = try await probe(next)
-      source = next
+      let info = try await OriginalMedia.inspect(original)
+      result.trackSummary = info.summary
+      result.duration = info.duration
+      result.local = job.id.uuidString + "/" + original.lastPathComponent
+      result.stage = .ready
+      result.detail = ""
+      return result
     }
-    result.local = job.id.uuidString + "/" + source.lastPathComponent
+    if job.webpage == true && !FileManager.default.fileExists(atPath: source.path) {
+      if let title = try await WebMedia.download(job, progress: progress), job.customTitle != true {
+        result.title = title
+      }
+    }
+  #endif
+  do { result.duration = try await probe(source) } catch {
+    try Task.checkCancellation()
+    #if os(macOS)
+      if job.webpage == true && job.profile != .audio && error is UnplayableMedia {
+        // Keep the downloaded original if AVFoundation cannot decode its video track.
+        let copy = try await ExportFormat.compatibleCopy(source)
+        result.duration = try await probe(copy)
+        source = copy
+      } else {
+        try rejectInvalidSource(job, source: source, reason: error)
+      }
+    #else
+      try rejectInvalidSource(job, source: source, reason: error)
+    #endif
   }
+  if job.profile == .audio || (job.profile != .original && job.webpage != true) {
+    let audio = job.profile == .audio ? ExportFormat(rawValue: job.audioType ?? "m4a") : nil
+    let next = job.workspace.appendingPathComponent(
+      UUID().uuidString + "." + (audio?.rawValue ?? "mp4"))
+    if let audio {
+      try await audio.convert(source, to: next)
+    } else {
+      try await render(source, to: next, profile: job.profile)
+    }
+    result.duration = try await probe(next)
+    source = next
+  }
+  result.local = job.id.uuidString + "/" + source.lastPathComponent
   result.stage = .ready
   result.detail = ""
   return result
@@ -132,7 +159,7 @@ private func rejectInvalidSource(_ job: Job, source: URL, reason: Error) throws 
 }
 
 final class Transfer: NSObject, URLSessionDownloadDelegate, @unchecked Sendable {
-  var event: (@MainActor (UUID, String?) -> Void)?
+  var event: (@MainActor (UUID, String?, String?) -> Void)?
   var progress: (@MainActor (UUID, Double) -> Void)?
   private let sessionID: String
   override init() {
@@ -199,15 +226,21 @@ final class Transfer: NSObject, URLSessionDownloadDelegate, @unchecked Sendable 
           "HTTP \((downloadTask.response as? HTTPURLResponse)?.statusCode ?? 0)。请使用允许保存的媒体文件直链。")
       }
       try FileManager.default.moveItem(at: location, to: Self.staged(id))
-      Task { @MainActor in self.event?(id, nil) }
-    } catch { Task { @MainActor in self.event?(id, error.localizedDescription) } }
+      let title =
+        r.value(forHTTPHeaderField: "Content-Disposition") == nil
+        ? nil
+        : r.suggestedFilename.map {
+          URL(fileURLWithPath: $0).deletingPathExtension().lastPathComponent
+        }
+      Task { @MainActor in self.event?(id, nil, title) }
+    } catch { Task { @MainActor in self.event?(id, error.localizedDescription, nil) } }
   }
   func urlSession(_ session: URLSession, task: URLSessionTask, didCompleteWithError error: Error?) {
     last[ObjectIdentifier(task)] = nil
     guard let error, let token = task.taskDescription, let id = UUID(uuidString: token) else {
       return
     }
-    Task { @MainActor in self.event?(id, error.localizedDescription) }
+    Task { @MainActor in self.event?(id, error.localizedDescription, nil) }
   }
   private var last = [ObjectIdentifier: Date]()
   func urlSession(

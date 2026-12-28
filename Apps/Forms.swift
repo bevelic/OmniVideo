@@ -2,28 +2,6 @@ import SwiftUI
 import UserNotifications
 import WebKit
 
-struct FolderPicker: View {
-  @Binding var directory: Data?
-  var fallback = "应用资料库"
-  @State var show = false
-  @State var error = ""
-  var body: some View {
-    HStack {
-      Button("保存位置…", systemImage: "folder") { show = true }
-      Spacer()
-      Text(directory.map { (try? folderURL($0).lastPathComponent) ?? "需重新授权" } ?? fallback)
-        .foregroundStyle(.secondary)
-      if directory != nil { Button("还原") { directory = nil } }
-    }
-    .fileImporter(isPresented: $show, allowedContentTypes: [.folder]) { r in
-      do {
-        directory = try makeBookmark(r.get())
-        error = ""
-      } catch { self.error = error.localizedDescription }
-    }
-    if !error.isEmpty { Text(error).foregroundStyle(.orange) }
-  }
-}
 struct Preferences: View {
   @State private var network = false
   @Environment(Store.self) var store
@@ -108,7 +86,12 @@ struct Preferences: View {
         }
       }
       if !status.isEmpty { Text(status) }
-      Text("OmniVideo v0.1.0").foregroundStyle(.secondary)
+      if let version = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString")
+        as? String,
+        let build = Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String
+      {
+        Text(verbatim: "OmniVideo v\(version) (\(build))").foregroundStyle(.secondary)
+      }
     }.formStyle(.grouped).scrollContentBackground(.hidden).background { WorkspaceBackground() }
       .navigationTitle("设置")
       .sheet(isPresented: $network) { NetworkSettings() }
@@ -406,135 +389,5 @@ struct FeedForm: View {
     #if os(macOS)
       .frame(minWidth: 560, minHeight: 580)
     #endif
-  }
-}
-struct Browser: View {
-  let download: (URL) -> Void
-  var initial: URL?
-  @State var address = ""
-  @State private var page: WebPage = {
-    var config = WebPage.Configuration()
-    config.websiteDataStore = .nonPersistent()
-    return WebPage(configuration: config)
-  }()
-  @State private var media = [URL]()
-  @State private var picking = false
-  @State private var notice = ""
-  private func inspect() {
-    guard let source = page.url, webURL(source.absoluteString) != nil else { return }
-    if youtube(source)
-      || ["mp4", "m4a", "mov", "mp3", "wav", "m4v"].contains(source.pathExtension.lowercased())
-    {
-      download(source)
-      return
-    }
-    Task {
-      do {
-        let items =
-          try await page.callJavaScript(
-            """
-            const media = Array.from(document.querySelectorAll('video,audio,video source,audio source'))
-              .map(node => node.currentSrc || node.src);
-            const meta = Array.from(document.querySelectorAll('meta[property="og:video:url"],meta[property="og:video:secure_url"],meta[property="og:audio"]'))
-              .map(node => node.content).filter(url => /[.](mp4|mov|m4a|mp3|m4v)([?#]|$)/i.test(url));
-            return [...new Set([...media, ...meta].filter(src => /^https?:/.test(src)))].slice(0,50);
-            """, contentWorld: .defaultClient) as? [String] ?? []
-        guard page.url == source else { return }
-        media = items.compactMap(webURL).filter {
-          !youtube($0) && !["m3u8", "mpd"].contains($0.pathExtension.lowercased())
-        }
-        if media.isEmpty {
-          #if os(macOS)
-            download(source)
-          #else
-            notice = "未找到可直接保存的视频或音频。请打开含媒体直链的页面。"
-          #endif
-        } else {
-          picking = true
-        }
-      } catch { notice = error.localizedDescription }
-    }
-  }
-  private func load() {
-    let text = address.trimmingCharacters(in: .whitespacesAndNewlines)
-    guard !text.isEmpty, let url = webURL(text.contains("://") ? text : "https://" + text) else {
-      notice = "网址无效，请输入站点域名或完整网址。"
-      return
-    }
-    page.load(URLRequest(url: url))
-  }
-  var body: some View {
-    VStack(spacing: 0) {
-      HStack(spacing: 12) {
-        Button("后退", systemImage: "chevron.left") {
-          if let last = page.backForwardList.backList.last { page.load(last) }
-        }.disabled(page.backForwardList.backList.isEmpty)
-        Button("前进", systemImage: "chevron.right") {
-          if let next = page.backForwardList.forwardList.first { page.load(next) }
-        }.disabled(page.backForwardList.forwardList.isEmpty)
-        HStack {
-          TextField("输入网址", text: $address).textFieldStyle(.plain).onSubmit(load)
-            .autocorrectionDisabled()
-            #if os(iOS)
-              .textInputAutocapitalization(.never).keyboardType(.URL).submitLabel(.go)
-            #endif
-          Button(
-            page.isLoading ? "停止" : "打开",
-            systemImage: page.isLoading
-              ? "xmark" : page.url?.absoluteString == address ? "arrow.clockwise" : "arrow.right"
-          ) {
-            if page.isLoading {
-              page.stopLoading()
-            } else if page.url?.absoluteString == address {
-              page.reload()
-            } else {
-              load()
-            }
-          }.buttonStyle(.plain)
-        }.padding(.horizontal, 14).padding(.vertical, 9).glassEffect(.regular, in: .capsule)
-        Button("下载当前页…", systemImage: "arrow.down.to.line", action: inspect).buttonStyle(
-          .glassProminent
-        ).disabled(page.url == nil || page.isLoading).help("选择页面中的视频").accessibilityIdentifier(
-          "inspectWeb"
-        )
-        .confirmationDialog("选择媒体", isPresented: $picking, titleVisibility: .visible) {
-          ForEach(media, id: \.self) { url in
-            Button((url.host ?? "") + " · " + url.lastPathComponent) { download(url) }
-          }
-          #if os(macOS)
-            Button("解析整个页面…") { if let url = page.url { download(url) } }
-          #endif
-        }
-        .alert(
-          "网页媒体", isPresented: Binding(get: { !notice.isEmpty }, set: { if !$0 { notice = "" } })
-        ) {
-          Button("好") { notice = "" }
-        } message: {
-          Text(notice)
-        }
-      }.labelStyle(.iconOnly).buttonStyle(.borderless).padding()
-      if page.isLoading { ProgressView(value: page.estimatedProgress).progressViewStyle(.linear) }
-      WebView(page).overlay {
-        if page.url == nil && !page.isLoading {
-          ScrollView {
-            LazyVGrid(columns: [GridItem(.adaptive(minimum: 90, maximum: 136))], spacing: 25) {
-              ForEach(Platform.catalog) { site in
-                Button {
-                  address = site.home.absoluteString
-                  load()
-                } label: {
-                  VStack(spacing: 8) {
-                    SiteIcon(site: site, size: 50)
-                    Text(site.name).lineLimit(1).font(.callout)
-                  }.frame(maxWidth: .infinity).contentShape(Rectangle())
-                }.buttonStyle(.plain)
-              }
-            }.frame(maxWidth: 695).padding(24).frame(maxWidth: .infinity)
-          }.background(.background)
-        }
-      }.onAppear {
-        if page.url == nil, let initial { page.load(URLRequest(url: initial)) }
-      }.onChange(of: page.url) { address = page.url?.absoluteString ?? "" }
-    }
   }
 }

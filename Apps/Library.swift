@@ -44,6 +44,7 @@ struct Job: Identifiable, Codable {
   var automaticSubtitles: Bool?
   var markSponsors: Bool?
   var customTitle: Bool?
+  var sourceSite: String?
   var stage = Stage.queued
   var detail = ""
   var attempt: UUID?
@@ -251,20 +252,40 @@ func deliver(_ job: Job) throws -> String {
     throw Problem("目录不可用")
   }
   let fm = FileManager.default
-  let folder = job.folder.isEmpty ? base : base.appendingPathComponent(core(0, job.folder))
+  let folder =
+    job.folder.isEmpty ? base : base.appendingPathComponent(core(0, job.folder), isDirectory: true)
   if folder != base {
-    if fm.fileExists(atPath: folder.path) {
-      guard try folder.resourceValues(forKeys: [.isSymbolicLinkKey]).isSymbolicLink != true else {
-        throw Problem("无法写入符号链接")
-      }
-    } else {
+    do {
       try fm.createDirectory(at: folder, withIntermediateDirectories: false)
+    } catch CocoaError.fileWriteFileExists {
+      // Another download from the same subscription may have created the folder.
+    }
+    let values = try folder.resourceValues(forKeys: [.isSymbolicLinkKey, .isDirectoryKey])
+    guard values.isDirectory == true, values.isSymbolicLink != true else {
+      throw Problem("目标子目录不可用，请检查同名文件和符号链接。")
     }
   }
-  let target = folder.appendingPathComponent(
-    core(0, job.title) + " [" + job.id.uuidString.prefix(8) + "]." + file.pathExtension)
-  try copyOutput(file, to: target)
-  let files = try fm.contentsOfDirectory(
+  let outputs = try outputFiles(job, media: file)
+  var failure: NSError?
+  var result: Result<Void, Error>?
+  NSFileCoordinator().coordinate(writingItemAt: folder, options: .forMerging, error: &failure) {
+    dir in
+    result = Result {
+      for (source, name) in outputs {
+        try copyOutput(source, to: dir.appendingPathComponent(name))
+      }
+    }
+  }
+  if let failure { throw failure }
+  guard let result else { throw Problem("无法协调写入，请重新选择文件夹。") }
+  try result.get()
+  return folder.appendingPathComponent(outputs[0].name).path
+}
+
+func outputFiles(_ job: Job, media: URL) throws -> [(source: URL, name: String)] {
+  let stem = job.fileStem
+  var outputs = [(media, stem + "." + media.pathExtension)]
+  let files = try FileManager.default.contentsOfDirectory(
     at: job.workspace, includingPropertiesForKeys: [.isRegularFileKey, .isSymbolicLinkKey])
   for source in files {
     let suffix: String
@@ -281,22 +302,23 @@ func deliver(_ job: Job) throws -> String {
     guard values.isRegularFile == true, values.isSymbolicLink != true else {
       throw Problem("附件不是普通文件。")
     }
-    try copyOutput(source, to: target.deletingPathExtension().appendingPathExtension(suffix))
+    outputs.append((source, stem + "." + suffix))
   }
-  return target.path
+  return outputs
 }
 private func copyOutput(_ file: URL, to target: URL) throws {
   let fm = FileManager.default
   let folder = target.deletingLastPathComponent()
   let tmp = folder.appendingPathComponent(".\(UUID()).part")
-  if fm.fileExists(atPath: target.path),
-    try target.resourceValues(forKeys: [.isSymbolicLinkKey]).isSymbolicLink != true,
-    fm.contentsEqual(atPath: file.path, andPath: target.path)
-  {
+  if fm.fileExists(atPath: target.path) {
+    let values = try target.resourceValues(forKeys: [.isSymbolicLinkKey, .isRegularFileKey])
+    guard values.isSymbolicLink != true, values.isRegularFile == true,
+      fm.contentsEqual(atPath: file.path, andPath: target.path)
+    else { throw Problem("目标位置已有同名文件，未覆盖。请另选保存位置。") }
     return
   }
-  try fm.copyItem(at: file, to: tmp)
   do {
+    try fm.copyItem(at: file, to: tmp)
     let sizes: Set<URLResourceKey> = [.fileSizeKey]
     guard
       try tmp.resourceValues(forKeys: sizes).fileSize
@@ -304,7 +326,7 @@ private func copyOutput(_ file: URL, to target: URL) throws {
     else { throw Problem("文件大小不匹配") }
     try fm.moveItem(at: tmp, to: target)
   } catch {
-    try fm.removeItem(at: tmp)
+    if fm.fileExists(atPath: tmp.path) { try fm.removeItem(at: tmp) }
     throw error
   }
 }

@@ -20,6 +20,7 @@ struct Access: Codable, Sendable {
   var authenticated = false
   var sites = [String: Kind]()
   var cloudPlans: [String: CloudPlan]?
+  var browserLogins: Set<String>?
   var custom: Bool { mode == .http || mode == .socks }
   var proxyKey: String { "proxy/\(mode.rawValue)/\(host):\(port)" }
   static var current: Access {
@@ -39,6 +40,15 @@ struct Access: Codable, Sendable {
       return Self()
     }
   }
+  func applyingProxy(from draft: Self) -> Self {
+    var next = self
+    next.mode = draft.mode
+    next.host = draft.host
+    next.port = draft.port
+    next.authenticated = draft.authenticated
+    return next
+  }
+
   func persist() throws {
     try LocalConfig.shared.save(
       String(decoding: JSONEncoder().encode(self), as: UTF8.self), as: "network.json")

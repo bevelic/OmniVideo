@@ -30,16 +30,73 @@ cat > "$root/media/music.xml" <<'XML'
 <item><guid>studio</guid><title>Official Backstage</title></item>
 </channel></rss>
 XML
-printf '%s\n' '<html><head><title>摄影教程</title></head><body><video controls preload="none" src="/clip.mp4"></video></body></html>' >"$root/media/lesson.html"
+printf '%s\n' '<html><head><meta charset="utf-8"><title>摄影教程</title></head><body><video controls preload="none" src="/clip.mp4"></video></body></html>' >"$root/media/lesson.html"
 python3 - "$root/media" >"$root/media.log" 2>&1 <<'PY' &
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 import sys
+from urllib.parse import unquote
 
 class MediaHandler(SimpleHTTPRequestHandler):
     rejected = set()
 
+    uploads = {}
+
+    def reply(self, code, body=b"", length=None):
+        self.send_response(code)
+        self.send_header("Content-Length", str(len(body) if length is None else length))
+        if self.path in self.uploads:
+            self.send_header("ETag", '"recorded"')
+        self.end_headers()
+        self.wfile.write(body)
+
+    def dav(self):
+        if not self.path.startswith("/dav/"):
+            return False
+        if self.headers.get("Authorization") != "Basic bGVuczpoYXJib3I=":
+            self.reply(401)
+        elif self.headers.get("Cookie"):
+            self.reply(403)
+        elif self.path.startswith("/dav/redirect"):
+            self.send_response(302)
+            self.send_header("Location", "/dav/")
+            self.end_headers()
+        else:
+            return True
+        return False
+
+    def do_PROPFIND(self):
+        if self.dav():
+            if self.headers.get("Depth") != "0":
+                return self.reply(400)
+            self.reply(207, b'<d:multistatus xmlns:d="DAV:"><d:response><d:propstat><d:prop><d:resourcetype><d:collection/></d:resourcetype></d:prop></d:propstat></d:response></d:multistatus>')
+
+    def do_MKCOL(self):
+        if self.dav():
+            self.reply(201)
+
+    def do_HEAD(self):
+        if not self.path.startswith("/dav/"):
+            return super().do_HEAD()
+        if self.dav():
+            if self.path in self.uploads:
+                return self.reply(200, length=len(self.uploads[self.path]))
+            self.reply(404)
+
+    def do_PUT(self):
+        if self.dav():
+            if self.headers.get("If-None-Match") != "*" or self.path in self.uploads:
+                return self.reply(412)
+            if "夜景 · X" not in unquote(self.path):
+                return self.reply(400)
+            self.uploads[self.path] = self.rfile.read(int(self.headers["Content-Length"]))
+            self.reply(201)
+
     def do_GET(self):
+        if self.path.startswith("/dav/"):
+            if self.dav():
+                self.reply(200, self.uploads[self.path])
+            return
         if self.path.startswith("/members.mp4?"):
             if self.path not in self.rejected:
                 self.rejected.add(self.path)

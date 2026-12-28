@@ -24,7 +24,9 @@ struct LocalConfig: Sendable {
   }()
 
   private func file(_ key: String) -> String {
-    if key == "cookiecloud.json" || key == "network.json" { return key }
+    if key == "cookiecloud.json" || key == "network.json" || key == "destinations.json" {
+      return key
+    }
     let prefix = key.hasPrefix("site/") ? "site-" : "proxy-"
     return prefix + SHA256.hash(data: Data(key.utf8)).map { String(format: "%02x", $0) }.joined()
       + ".txt"

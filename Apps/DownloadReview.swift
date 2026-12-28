@@ -12,6 +12,7 @@ struct ReviewRequest: Identifiable {
   var rate: Int?
   var language: String?
   var wifi = false
+  var site: Platform?
 }
 
 struct WebsiteOptions: View {
@@ -73,7 +74,8 @@ struct DownloadReview: View {
             #endif
             VStack(alignment: .leading, spacing: 5) {
               Text(title).font(.headline).lineLimit(3)
-              Text(request.url.host ?? "").foregroundStyle(.secondary)
+              Text(request.site?.name ?? request.url.platform?.name ?? request.url.host ?? "")
+                .foregroundStyle(.secondary)
               #if os(macOS)
                 if let info {
                   Text(
@@ -132,7 +134,9 @@ struct DownloadReview: View {
       profile = request.profile
       saveCover = youtube(request.url)
       directory = request.directory
-      title = request.title ?? request.url.displayTitle
+      title =
+        MediaName.clean(request.title, site: request.site ?? request.url.platform)
+        ?? request.url.displayTitle
       approval = request.approval
       rate = request.rate
       language = request.language
@@ -147,7 +151,7 @@ struct DownloadReview: View {
             let response = try await WebMedia.metadata(request.url)
             try Task.checkCancellation()
             info = response
-            title = response.title ?? title
+            title = MediaName.clean(response.title, site: request.url.platform) ?? title
           } catch { if !Task.isCancelled { self.error = error.localizedDescription } }
         }
       #endif
@@ -195,7 +199,12 @@ struct DownloadReview: View {
           }
         }
       #endif
-      TextField("文件名", text: $rename, prompt: Text(title))
+      TextField(
+        "文件名", text: $rename,
+        prompt: Text(
+          MediaName.stem(
+            title: title, source: request.url, site: request.site ?? request.url.platform,
+            custom: false)))
       FolderPicker(directory: $directory)
       if !request.folder.isEmpty {
         Text("子目录 · " + core(0, request.folder)).foregroundStyle(.secondary)
@@ -215,6 +224,7 @@ struct DownloadReview: View {
   func enqueue() {
     var job = Job.link(
       request.url, profile: profile, directory: directory, title: title, approved: approval)
+    job.sourceSite = request.site?.id
     let name = rename.trimmingCharacters(in: .whitespacesAndNewlines)
     if !name.isEmpty {
       job.title = name

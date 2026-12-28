@@ -38,7 +38,9 @@ final class Store {
       }.value
       disk = db.0
       library = db.1
-      transfer.event = { [weak self] token, error in self?.received(token, error) }
+      transfer.event = { [weak self] token, error, filename in
+        self?.received(token, error, filename)
+      }
       transfer.progress = { [weak self] token, value in
         if self?.library.jobs.contains(where: { $0.attempt == token && $0.stage == .receiving })
           == true
@@ -261,7 +263,7 @@ final class Store {
       }
     }
   }
-  private func received(_ token: UUID, _ error: String?) {
+  private func received(_ token: UUID, _ error: String?, _ filename: String? = nil) {
     progress[token] = nil
     guard
       var job = library.jobs.first(where: {
@@ -272,6 +274,11 @@ final class Store {
     tasks[job.id] = nil
     do {
       if let error { throw Problem(error) }
+      if job.customTitle != true, job.title == job.source.displayTitle,
+        let title = MediaName.clean(filename, site: job.platform)
+      {
+        job.title = title
+      }
       try FileManager.default.moveItem(at: Transfer.staged(token), to: job.staging)
       job.stage = .processing
       update(job)
@@ -296,7 +303,11 @@ final class Store {
           j.stage = .exporting
           update(j)
           let frozen = j
-          j.delivered = try await Task.detached { try deliver(frozen) }.value
+          if let id = WebDAVTarget.id(j.directory) {
+            j.delivered = try await WebDAVTarget.find(id).upload(frozen)
+          } else {
+            j.delivered = try await Task.detached { try deliver(frozen) }.value
+          }
           j.stage = .ready
         }
       } catch {

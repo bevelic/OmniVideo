@@ -103,7 +103,7 @@ struct Home: View {
   @State private var channelRefresh = 0
   @State var siteSheet = false
   @State private var showFavorites = false
-  @State var browserURL: URL?
+  @State private var tabs = BrowserTabs()
   @State var collection: URL?
   @State var choices = false
   @State var playlist = false
@@ -204,7 +204,17 @@ struct Home: View {
         Subscriptions(
           newFeed: Binding(get: { feed }, set: { if $0 { subscribe("") } else { feed = false } }),
           refreshID: channelRefresh)
-      case .browse: Browser(download: open, initial: browserURL).id(browserURL)
+      case .browse:
+        Browser(tabs: tabs) { url, source, title in
+          if source == url && source.isCollection {
+            open(source)
+            return
+          }
+          let config = store.library.review(source)
+          review = ReviewRequest(
+            url: url, profile: config.profile, directory: config.directory, title: title,
+            rate: config.rate, language: config.language, site: source.platform)
+        }
       case .sites: PlatformsView(browse: browse)
       case .monitor:
         #if os(macOS)
@@ -248,7 +258,7 @@ struct Home: View {
   }
   func browse(_ url: URL) {
     siteSheet = false
-    browserURL = url
+    tabs.open(url)
     page = .browse
   }
   func showSites() {
@@ -358,7 +368,6 @@ struct Jobs: View {
     store.update(updated)
   }
   @State var redirect: Job?
-  @State var choosingFolder = false
   var body: some View {
     let jobs = store.library.jobs.filter {
       (!media || $0.local != nil)
@@ -383,7 +392,7 @@ struct Jobs: View {
                 }
                 Text(j.title).font(.headline).lineLimit(2)
                 HStack {
-                  Text(j.source.platform?.name ?? j.source.host ?? "本地文件").lineLimit(1)
+                  Text(j.platform?.name ?? j.source.host ?? "本地文件").lineLimit(1)
                   Spacer()
                   Button(
                     j.favorite == true ? "取消收藏" : "收藏",
@@ -402,9 +411,8 @@ struct Jobs: View {
                     #endif
                   }
                   if j.stage == .ready {
-                    Button("另存到文件夹…") {
+                    Button("另存到…") {
                       redirect = j
-                      choosingFolder = true
                     }
                   }
                   Button("移除记录…") { remove = j }
@@ -446,7 +454,7 @@ struct Jobs: View {
             HStack(spacing: 12) {
               if j.file != nil {
                 MediaThumbnail(job: j).frame(width: 76).onTapGesture { editing = j }
-              } else if let site = j.source.platform {
+              } else if let site = j.platform {
                 SiteIcon(site: site)
               } else {
                 Image(systemName: "arrow.down.circle").font(.title2).foregroundStyle(.tint)
@@ -457,7 +465,8 @@ struct Jobs: View {
                 }
                 Text(
                   [
-                    j.stage.rawValue, j.trackSummary ?? j.profile.label, j.source.host ?? "本地",
+                    j.stage.rawValue, j.trackSummary ?? j.profile.label,
+                    j.platform?.name ?? j.source.host ?? "本地",
                     j.duration > 0
                       ? Duration.seconds(j.duration).formatted(.time(pattern: .minuteSecond)) : nil,
                   ].compactMap { $0 }.joined(separator: " · ")
@@ -508,9 +517,8 @@ struct Jobs: View {
                 if j.file != nil {
                   Button("打开工作室") { editing = j }
                   if j.stage == .ready || (j.stage == .exporting && !j.detail.isEmpty) {
-                    Button("另存到文件夹…") {
+                    Button("另存到…") {
                       redirect = j
-                      choosingFolder = true
                     }
                   }
                 }
@@ -531,14 +539,13 @@ struct Jobs: View {
       filter = .all
       search = ""
     }
-    .fileImporter(isPresented: $choosingFolder, allowedContentTypes: [.folder]) { result in
-      defer { redirect = nil }
-      guard var job = redirect else { return }
-      do {
-        job.directory = try makeBookmark(result.get())
+    .sheet(item: $redirect) { selected in
+      DestinationPicker(current: selected.directory) { data in
+        var job = selected
+        job.directory = data
         job.delivered = nil
         store.retry(job)
-      } catch { store.issue = error.localizedDescription }
+      }
     }
     .searchable(text: $search, prompt: "搜索标题")
     .overlay {

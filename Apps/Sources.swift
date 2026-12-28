@@ -37,9 +37,7 @@ extension URL {
   }
 
   var displayTitle: String {
-    if let videoID { return "YouTube · " + videoID }
-    let title = deletingPathExtension().lastPathComponent
-    return title.isEmpty || title == "/" ? host ?? "视频" : title
+    MediaName.fallback(self)
   }
 }
 

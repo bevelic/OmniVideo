@@ -20,6 +20,10 @@ final class UserFlow: XCTestCase {
     ).firstMatch
     XCTAssertTrue(site.waitForExistence(timeout: 5))
     XCTAssertEqual(site.value as? String, "127.0.0.1")
+    app.buttons["siteLogin"].tap()
+    XCTAssertTrue(app.buttons["saveSiteLogin"].waitForExistence(timeout: 8))
+    app.buttons["取消"].firstMatch.tap()
+    XCTAssertTrue(site.waitForExistence(timeout: 5))
     app.buttons["完成"].firstMatch.tap()
     XCTAssertTrue(configure.waitForExistence(timeout: 5))
     configure.tap()
@@ -81,6 +85,34 @@ final class UserFlow: XCTestCase {
     XCTAssertTrue(app.buttons["YouTube"].waitForExistence(timeout: 5))
   }
 
+  @MainActor func testDestinationAndTabs() {
+    continueAfterFailure = false
+    let app = XCUIApplication()
+    app.launchEnvironment["OV_UI_TEST"] = UUID().uuidString
+    app.launch()
+    app.tabBars.buttons["下载"].tap()
+    let destination = app.buttons["destinationPicker"].firstMatch
+    XCTAssertTrue(destination.waitForExistence(timeout: 10))
+    destination.tap()
+    XCTAssertTrue(app.buttons["addWebDAV"].waitForExistence(timeout: 5))
+    app.buttons["keepLocal"].tap()
+    let field = app.textFields["mediaURL"]
+    field.tap()
+    field.typeText("http://127.0.0.1:39671/lesson.html")
+    app.buttons["addDownload"].tap()
+    let tabs = app.buttons["webTabs"]
+    XCTAssertTrue(tabs.waitForExistence(timeout: 8))
+    tabs.tap()
+    app.buttons["newWebTab"].tap()
+    XCTAssertTrue(tabs.waitForExistence(timeout: 5))
+    tabs.tap()
+    let close = app.buttons.matching(identifier: "closeWebTab")
+    XCTAssertTrue(close.firstMatch.waitForExistence(timeout: 5))
+    XCTAssertEqual(close.count, 2)
+    close.firstMatch.tap()
+    XCTAssertEqual(close.count, 1)
+  }
+
   @MainActor func testBrowserDownload() {
     continueAfterFailure = false
     let app = XCUIApplication()
@@ -100,6 +132,7 @@ final class UserFlow: XCTestCase {
     let item = app.buttons.matching(NSPredicate(format: "label CONTAINS %@", "clip.mp4")).firstMatch
     XCTAssertTrue(item.waitForExistence(timeout: 10))
     item.tap()
+    XCTAssertTrue(app.staticTexts["摄影教程"].firstMatch.waitForExistence(timeout: 5))
     let start = app.buttons["开始下载"]
     XCTAssertTrue(start.waitForExistence(timeout: 8))
     start.tap()

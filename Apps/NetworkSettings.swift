@@ -29,6 +29,7 @@ struct NetworkSettings: View {
   @State private var replacing = false
   @State private var removing = false
   @State private var loginHost: String?
+  @State private var showingLogin = false
 
   private let retryHost: String
   private let retry: (() -> Void)?
@@ -107,8 +108,24 @@ struct NetworkSettings: View {
       } catch { status = error.localizedDescription }
     }
     .onChange(of: site) { resetSite() }
-    .onChange(of: kind) { clearInput() }
+    .onChange(of: kind) { if !showingLogin { clearInput() } }
     .onChange(of: proxy) { status = "" }
+    .sheet(
+      isPresented: $showingLogin,
+      onDismiss: {
+        if isYouTube && saved.sites[site] == .cloud && !busy { sync(site) }
+      }
+    ) {
+      #if os(iOS)
+        if isYouTube, let url = try? LoginSession.entry(site) {
+          SystemLogin(url: url).ignoresSafeArea()
+        } else {
+          loginWindow
+        }
+      #else
+        loginWindow
+      #endif
+    }
     .onChange(of: scenePhase) { _, phase in
       guard phase == .active, let host = loginHost else { return }
       loginHost = nil
@@ -158,10 +175,7 @@ struct NetworkSettings: View {
           SiteIcon(site: platform, size: 28)
           Text(platform.host).foregroundStyle(.secondary)
           Spacer()
-          Button("浏览器登录…", systemImage: "arrow.up.right.square") {
-            if saved.sites[site] == .cloud { loginHost = site }
-            openURL(platform.home)
-          }.buttonStyle(.borderless)
+          loginButton
         }
       } else {
         TextField("完整域名", text: $custom, prompt: Text("media.example.org"))
@@ -170,6 +184,7 @@ struct NetworkSettings: View {
             .textInputAutocapitalization(.never).keyboardType(.URL)
           #endif
       }
+      if platform == nil { loginButton }
       if let current = saved.sites[site] {
         LabeledContent("已保存", value: label(current))
         if let plan = saved.cloudPlans?[site] {
@@ -185,12 +200,42 @@ struct NetworkSettings: View {
         }
       }
     } footer: {
-      if platform != nil {
+      if isYouTube {
         Text(
           saved.sites[site] == .cloud
-            ? "在默认浏览器登录。返回应用后同步一次，浏览器插件需先完成上传。"
-            : "在默认浏览器登录后，可通过 CookieCloud 或手动导入更新本站凭据。")
+            ? "关闭登录页后会从 CookieCloud 同步。请在安装了同步插件的浏览器完成登录和上传。"
+            : "YouTube 登录使用系统浏览器，应用无法读取其中的 Cookie。请通过 CookieCloud 或手动导入。")
+      } else {
+        Text("在应用内登录后，点“保存并关闭”仅保存本站 Cookie。已有标签页刷新后生效。")
       }
+    }
+  }
+
+  private var loginButton: some View {
+    Button("浏览器登录…", systemImage: "person.crop.circle") {
+      do {
+        let url = try LoginSession.entry(site)
+        #if os(macOS)
+          if isYouTube {
+            if saved.sites[site] == .cloud { loginHost = site }
+            openURL(url)
+            return
+          }
+        #endif
+        #if os(iOS)
+          guard url.scheme == "https" else { return }
+        #endif
+        showingLogin = true
+      } catch { status = error.localizedDescription }
+    }.buttonStyle(.borderless).disabled(site.isEmpty).accessibilityIdentifier("siteLogin")
+  }
+
+  private var loginWindow: some View {
+    LoginWindow(host: site, replacing: saved.sites[site] != nil) { value in
+      let name = try Access.domain(site)
+      try storeCredential(value, name: name, method: .cookies, browser: true)
+      kind = .cookies
+      status = "已保存本站会话，账号权限尚未验证。"
     }
   }
 
@@ -422,11 +467,13 @@ struct NetworkSettings: View {
   private func save() {
     perform {
       let name = try Access.domain(site)
+      let hadBrowserLogin = try Access.current.browserLogins?.contains(name) == true
       let value: String
       switch kind {
       case .cookies: value = try Access.cookies(jar, host: name)
       case .cloud:
         let count = try await CloudSync.enable(name, minutes: minutes)
+        if hadBrowserLogin { await LoginSession.replaceBrowserCookies([], host: name) }
         saved = try Access.current
         clearInput()
         status = "已同步 \(count) 条 \(name) Cookie"
@@ -437,15 +484,32 @@ struct NetworkSettings: View {
         }
         value = token
       }
-      var next = try Access.current
-      next.sites[name] = kind
-      next.cloudPlans?[name] = nil
-      try LocalConfig.shared.save(value, as: "site/" + name)
-      try next.persist()
-      saved = next
-      clearInput()
+      try storeCredential(value, name: name, method: kind)
+      if hadBrowserLogin { await LoginSession.replaceBrowserCookies([], host: name) }
       status = "已保存 \(name) 的凭据"
     }
+  }
+
+  private func storeCredential(
+    _ value: String, name: String, method: Access.Kind, browser: Bool = false
+  ) throws {
+    var next = try Access.current
+    let key = "site/" + name
+    let previous = try LocalConfig.shared.value(key)
+    next.sites[name] = method
+    if browser {
+      next.browserLogins = (next.browserLogins ?? []).union([name])
+    } else {
+      next.browserLogins?.remove(name)
+    }
+    next.cloudPlans?[name] = nil
+    try LocalConfig.shared.save(value, as: key)
+    do { try next.persist() } catch {
+      try LocalConfig.shared.save(previous, as: key)
+      throw error
+    }
+    saved = next
+    clearInput()
   }
 
   private func sync(_ name: String) {
@@ -472,20 +536,20 @@ struct NetworkSettings: View {
       var next = try Access.current
       try LocalConfig.shared.save(nil, as: "site/" + name)
       next.sites[name] = nil
+      next.browserLogins?.remove(name)
       next.cloudPlans?[name] = nil
       try next.persist()
       saved = next
       resetSite()
+      await LoginSession.replaceBrowserCookies([], host: name)
       status = "已移除 \(name) 的凭据"
     }
   }
 
   private func apply() {
     do {
-      var next = draft
       let current = try Access.current
-      next.sites = current.sites
-      next.cloudPlans = current.cloudPlans
+      var next = current.applyingProxy(from: draft)
       if next.custom {
         let (name, number) = try next.address()
         next.host = name
